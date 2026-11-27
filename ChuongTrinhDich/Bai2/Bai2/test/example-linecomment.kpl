@@ -1,0 +1,6 @@
+Program LineComment; // Comment o dau dong
+Var x : Integer;
+Begin
+  // Comment tren mot dong rieng biet
+  x := 10 / 2; // Phep chia van phai duoc giu nguyen
+End.

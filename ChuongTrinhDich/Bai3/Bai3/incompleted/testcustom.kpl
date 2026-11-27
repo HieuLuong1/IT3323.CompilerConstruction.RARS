@@ -1,0 +1,18 @@
+PROGRAM TestCustom;
+CONST
+  MSG = "HELLO";
+VAR
+  str : STRING;
+  n : INTEGER;
+  rem : INTEGER;
+BEGIN
+  str := "WORLD";
+  n := 17;
+  
+  DO
+    BEGIN
+      rem := n % 5;
+      n := n - 1;
+    END
+  WHILE n > 0;
+END.

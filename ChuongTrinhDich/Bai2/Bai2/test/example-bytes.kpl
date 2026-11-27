@@ -1,0 +1,5 @@
+Program ExampleBytes;
+Var buffer : Bytes;
+Begin
+  Call WriteLn;
+End.

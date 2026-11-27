@@ -1,0 +1,7 @@
+Program ExampleMod;
+Var a : Integer;
+    b : Integer;
+Begin
+  a := 17 % 5;
+  b := a % 2;
+End.

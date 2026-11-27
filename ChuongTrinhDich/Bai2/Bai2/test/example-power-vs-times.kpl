@@ -1,0 +1,7 @@
+Program ExamplePower; (* Chu thich truyen thong *)
+Var x : Integer;
+Begin
+  x := 2 * 3;
+  x := 2 ** 3;
+  x := 2 * * 3;
+End.

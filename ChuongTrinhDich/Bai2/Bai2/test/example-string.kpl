@@ -1,0 +1,5 @@
+Program ExampleString;
+Var s : String;
+Begin
+  s := "Hello, KPL World!";
+End.

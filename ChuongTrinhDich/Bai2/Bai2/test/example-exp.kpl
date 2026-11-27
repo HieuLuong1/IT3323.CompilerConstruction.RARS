@@ -1,0 +1,5 @@
+Program ExampleExp;
+Var res : Integer;
+Begin
+  res := 2 ** 10;
+End.

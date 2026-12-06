@@ -767,6 +767,7 @@ Type* compileExpression3(Type* argType1) {
     resultType = compileExpression3(argType1);
     break;
     // check the FOLLOW set
+  case KW_RETURN:
   case KW_TO:
   case KW_DO:
   case SB_RPAR:
@@ -824,6 +825,7 @@ Type* compileTerm2(Type* argType1) {
     resultType = compileTerm2(argType1);
     break;
     // check the FOLLOW set
+  case KW_RETURN:
   case SB_PLUS:
   case SB_MINUS:
   case KW_TO:
@@ -851,7 +853,10 @@ Type* compileTerm2(Type* argType1) {
 
 Type* compileFactor(void) {
   Type* type = NULL;
+  Type* type1 = NULL;
   Object* obj;
+  Instruction* fjInstruction;
+  Instruction* jInstruction;
 
   switch (lookAhead->tokenType) {
   case KW_SUM:
@@ -931,6 +936,20 @@ Type* compileFactor(void) {
     eat(SB_LPAR);
     type = compileExpression();
     eat(SB_RPAR);
+    break;
+  case KW_IF:
+    eat(KW_IF);
+    compileCondition();
+    fjInstruction = genFJ(DC_VALUE);
+    eat(KW_RETURN);
+    type1 = compileExpression();
+    jInstruction = genJ(DC_VALUE);
+    eat(KW_ELSE);
+    updateFJ(fjInstruction, getCurrentCodeAddress());
+    eat(KW_RETURN);
+    type = compileExpression();
+    updateJ(jInstruction, getCurrentCodeAddress());
+    checkTypeEquality(type1, type);
     break;
   default:
     error(ERR_INVALID_FACTOR, lookAhead->lineNo, lookAhead->colNo);

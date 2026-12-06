@@ -33,6 +33,7 @@ struct {
   {"FOR", KW_FOR},
   {"TO", KW_TO},
   {"SUM", KW_SUM},
+  {"RETURN", KW_RETURN}
 };
 
 int keywordEq(char *kw, char *string) {
@@ -88,7 +89,7 @@ char *tokenToString(TokenType tokenType) {
   case KW_FOR: return "keyword FOR";
   case KW_TO: return "keyword TO";
   case KW_SUM: return "keyword SUM";
-
+  case KW_RETURN: return "keyword RETURN";
   case SB_SEMICOLON: return "\';\'";
   case SB_COLON: return "\':\'";
   case SB_PERIOD: return "\'.\'";

@@ -279,6 +279,7 @@ void printToken(Token *token) {
   case KW_FOR: printf("KW_FOR\n"); break;
   case KW_TO: printf("KW_TO\n"); break;
   case KW_SUM: printf("KW_SUM\n"); break;
+  case KW_RETURN: printf("KW_RETURN\n"); break;
 
   case SB_SEMICOLON: printf("SB_SEMICOLON\n"); break;
   case SB_COLON: printf("SB_COLON\n"); break;

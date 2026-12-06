@@ -1,0 +1,17 @@
+PROGRAM NESTEDFOR;
+
+VAR
+  I: INTEGER;
+  J: INTEGER;
+
+BEGIN
+  FOR I := 1 TO 3 DO
+  BEGIN
+    FOR J := 1 TO 2 DO
+    BEGIN
+      CALL WRITEI(I);
+      CALL WRITEI(J);
+      CALL WRITELN
+    END
+  END
+END.

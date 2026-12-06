@@ -1,0 +1,49 @@
+
+PROGRAM BinarySearch;
+
+VAR
+    A: ARRAY(. 100 .) OF INTEGER;
+    n: INTEGER;
+    x: INTEGER;
+    low: INTEGER;
+    high: INTEGER;
+    mid: INTEGER;
+    pos: INTEGER;
+    i: INTEGER;
+
+BEGIN
+    (* Nhap so phan tu *)
+    n := readi;
+
+    (* Nhap mang da sap xep tang dan *)
+    FOR i := 1 TO n DO
+        A(. i .) := readi;
+
+    (* Nhap gia tri can tim *)
+    x := readi;
+
+    low := 1;
+    high := n;
+    pos := 0;
+
+    WHILE low <= high DO
+    BEGIN
+        mid := (low + high) / 2;
+
+        IF A(. mid .) = x THEN
+        BEGIN
+            pos := mid;
+            low := high + 1
+        END
+        ELSE
+        BEGIN
+            IF A(. mid .) < x THEN
+                low := mid + 1
+            ELSE
+                high := mid - 1
+        END
+    END;
+
+    CALL WRITEI(pos);
+    CALL WRITELN;
+END.

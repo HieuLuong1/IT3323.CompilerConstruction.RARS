@@ -31,3 +31,6 @@ test: kplc
 
 clean:
 	rm -f *.o *~ kplc kplrun kplc.exe kplrun.exe tests/*.out
+
+zip: clean
+	zip -r LuongQuyHieu_20235711.zip . -x "*.zip"

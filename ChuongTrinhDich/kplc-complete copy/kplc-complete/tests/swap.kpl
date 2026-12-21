@@ -1,0 +1,12 @@
+PROGRAM swap;
+VAR
+    A: INTEGER;
+    B: INTEGER;
+BEGIN
+    A, B := 1, 2;
+    A, B := B, A;
+    CALL WRITEI(A);
+    
+    CALL WRITEI(B);
+    CALL WRITELN;
+END.

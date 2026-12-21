@@ -1,0 +1,8 @@
+PROGRAM usesum;
+VAR
+  x: INTEGER;
+BEGIN
+  x := SUM 1, 2, 3;
+  CALL WRITEI(x);
+  CALL WRITELN;
+END.

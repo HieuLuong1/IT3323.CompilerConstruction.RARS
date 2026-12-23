@@ -1,0 +1,14 @@
+PROGRAM fibo;
+VAR 
+    n : Integer; 
+FUNCTION fibo(i : Integer): Integer;
+
+BEGIN
+    IF i = 0 THEN fibo := 0;
+    IF i = 1 THEN fibo := 1;
+    IF i > 1 THEN fibo := fibo(i - 1) + fibo(i - 2);
+END;
+
+BEGIN
+    CALL WRITEI(fibo(5));
+END.
